@@ -280,9 +280,19 @@ body {
 .hero-title {
   font-family: var(--font-display);
   font-size: clamp(1.85rem, 3vw, 2.75rem);
-  line-height: 1.1;
+  line-height: 1.12;
   letter-spacing: -0.03em;
   margin-bottom: 10px;
+}
+
+.hero-title-prefix {
+  display: block;
+}
+
+.hero-name-line {
+  display: block;
+  width: fit-content;
+  white-space: nowrap;
 }
 
 .hero-lead {
@@ -2330,12 +2340,14 @@ body.notes-hidden .speaker-notes-drawer {
   }
 
   .hero-title {
-    font-size: clamp(1.65rem, 6.5vw, 2.2rem) !important;
-    line-height: 1.18 !important;
-    letter-spacing: -0.015em !important;
-    word-break: break-word !important;
-    overflow-wrap: break-word !important;
+    font-size: clamp(1.3rem, 7.1vw, 2.2rem) !important;
+    line-height: 1.16 !important;
+    letter-spacing: -0.025em !important;
     margin-bottom: 12px !important;
+  }
+
+  .hero-name-line {
+    white-space: nowrap !important;
   }
 
   .hero-lead {
@@ -2991,6 +3003,7 @@ body.notes-hidden .speaker-notes-drawer {
 /* Extra small devices (<= 400px like 360px Lenovo) */
 @media (max-width: 400px) {
   .hero-title {
-    font-size: 1.6rem !important;
+    font-size: clamp(1.25rem, 6.9vw, 1.7rem) !important;
+    letter-spacing: -0.03em !important;
   }
 }
