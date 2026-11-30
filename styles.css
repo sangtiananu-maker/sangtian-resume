@@ -398,11 +398,75 @@ body {
 }
 
 /* Portrait Stage */
+.hero-visual {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+
 .portrait-stage {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: clamp(16px, 2vw, 26px);
+  width: 100%;
+}
+
+.chinese-name-vertical {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.chinese-name-vertical::before,
+.chinese-name-vertical::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 36px;
+  border-radius: 999px;
+}
+
+.chinese-name-vertical::before {
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 229, 184, 0.55) 100%);
+}
+
+.chinese-name-vertical::after {
+  background: linear-gradient(180deg, rgba(245, 183, 59, 0.55) 0%, transparent 100%);
+}
+
+.chinese-name-text {
+  font-family: 'Ma Shan Zheng', 'KaiTi', 'STKaiti', 'BiauKai', serif;
+  font-size: clamp(2.8rem, 3.8vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1.05;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.26em;
+  margin-bottom: -0.26em;
+  color: #F7F3E9;
+  text-shadow:
+    0 0 22px rgba(0, 229, 184, 0.32),
+    0 0 10px rgba(245, 183, 59, 0.22),
+    0 8px 20px rgba(0, 0, 0, 0.72);
+  padding: 4px 2px;
+}
+
+.portrait-frame-wrap {
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
+  flex: 0 0 auto;
+  width: 330px;
+  max-width: 100%;
 }
 
 .orbit-ring {
@@ -410,17 +474,18 @@ body {
   border-radius: 50%;
   border: 1px dashed rgba(0, 229, 184, 0.28);
   pointer-events: none;
+  z-index: 0;
 }
 
 .orbit-ring-outer {
-  width: 106%;
-  height: 106%;
+  width: 456px;
+  height: 456px;
   animation: spinSlow 40s linear infinite;
 }
 
 .orbit-ring-inner {
-  width: 92%;
-  height: 92%;
+  width: 396px;
+  height: 396px;
   border-color: rgba(245, 183, 59, 0.25);
   animation: spinSlow 28s linear infinite reverse;
 }
@@ -431,13 +496,15 @@ body {
 
 .main-portrait-frame {
   position: relative;
+  z-index: 1;
   border-radius: var(--radius-xl);
   overflow: hidden;
   border: 1px solid var(--border-highlight);
   box-shadow: var(--shadow-lg), var(--shadow-glow);
   background: var(--bg-elevated);
+  width: 100%;
   max-width: 330px;
-  margin: 0 auto;
+  margin: 0;
 }
 
 .main-portrait-img {
@@ -1674,6 +1741,10 @@ body.notes-hidden .speaker-notes-drawer {
   .bento-wide {
     grid-template-columns: 1fr;
   }
+  .hero-visual,
+  .portrait-stage {
+    justify-content: center;
+  }
   .telemetry-bar,
   .pipeline-grid,
   .pitch-gallery-grid {
@@ -2324,28 +2395,53 @@ body.notes-hidden .speaker-notes-drawer {
   }
 
   /* Portrait Stage in Hero */
+  .hero-visual {
+    justify-content: center !important;
+  }
+
   .portrait-stage {
     padding: 12px 0 !important;
     overflow: hidden !important;
     max-width: 100% !important;
+    justify-content: center !important;
+    gap: 12px !important;
+  }
+
+  .chinese-name-vertical {
+    gap: 10px !important;
+  }
+
+  .chinese-name-vertical::before,
+  .chinese-name-vertical::after {
+    height: 22px !important;
+  }
+
+  .chinese-name-text {
+    font-size: 2.2rem !important;
+    letter-spacing: 0.2em !important;
+    margin-bottom: -0.2em !important;
+  }
+
+  .portrait-frame-wrap {
+    width: min(265px, calc(100% - 58px)) !important;
   }
 
   .main-portrait-frame {
-    max-width: 290px !important;
+    max-width: 100% !important;
   }
 
   .main-portrait-img {
-    height: 310px !important;
+    height: 300px !important;
   }
 
   .orbit-ring-outer {
-    width: 100% !important;
-    height: 100% !important;
+    width: 112% !important;
+    height: 104% !important;
   }
 
   .orbit-ring-inner {
-    width: 90% !important;
-    height: 90% !important;
+    width: 104% !important;
+    height: 96% !important;
   }
 
   /* Telemetry Bar */
